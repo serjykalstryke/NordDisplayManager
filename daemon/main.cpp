@@ -12,7 +12,7 @@
 #include "config.h"
 #include "daemon.h"
 
-using namespace cutefish;
+using namespace nord;
 
 int main(int argc, char *argv[])
 {

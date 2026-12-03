@@ -13,7 +13,7 @@ include(GNUInstallDirs)
 option(BUILD_TESTING "Build the test suite" OFF)
 include(CTest)
 
-find_package(CutefishToolkit REQUIRED)
+find_package(NordToolkit REQUIRED)
 find_library(PAM_LIBRARY pam)
 if(NOT PAM_LIBRARY)
     message(FATAL_ERROR "cutefish-dm needs libpam")
@@ -23,7 +23,7 @@ set(DM_HELPER_PATH ${CMAKE_INSTALL_FULL_LIBEXECDIR}/cutefish-dm-helper)
 set(DM_SESSION_WRAPPER ${CMAKE_INSTALL_FULL_LIBEXECDIR}/cutefish-dm-session)
 
 add_library(cutefish-dm-common STATIC common/wire.cpp)
-target_link_libraries(cutefish-dm-common PUBLIC Cutefish::ToolkitBase)
+target_link_libraries(cutefish-dm-common PUBLIC Nord::ToolkitBase)
 
 add_executable(cutefish-dm
     daemon/backgrounds.cpp
@@ -63,7 +63,7 @@ foreach(unit pipewire.socket pipewire.service pipewire-pulse.socket pipewire-pul
             RENAME cutefish-dm.conf)
 endforeach()
 
-cutefish_add_translations(cutefish-dm SOURCES daemon helper)
+nord_add_translations(cutefish-dm SOURCES daemon helper)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)

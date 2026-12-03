@@ -37,7 +37,7 @@ public:
     void setStopTimeout(std::chrono::milliseconds timeout) { m_stopTimeout = timeout; }
 
     // A timer that ends with this helper, for waits on its session.
-    cutefish::base::Timer *addTimer();
+    nord::base::Timer *addTimer();
 
     std::string user() const { return m_user; }
     bool isAuthenticated() const { return m_authenticated; }
@@ -62,10 +62,10 @@ private:
     void failed(bool authentication, const std::string &message);
     void finished();
 
-    cutefish::base::Process m_process;
-    cutefish::base::Timer m_stopDeadline;
+    nord::base::Process m_process;
+    nord::base::Timer m_stopDeadline;
     std::chrono::milliseconds m_stopTimeout;
-    std::vector<std::unique_ptr<cutefish::base::Timer>> m_timers;
+    std::vector<std::unique_ptr<nord::base::Timer>> m_timers;
     std::string m_buffer;
     std::string m_user;
     std::string m_sessionId;
